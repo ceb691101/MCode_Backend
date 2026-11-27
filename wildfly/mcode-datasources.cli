@@ -1,0 +1,20 @@
+# =============================================================================
+# MCode - WildFly settings
+# No new datasource is needed: the app uses the existing java:/HQOracle.
+# Run with: bin/jboss-cli.(sh|bat) --connect --file=mcode-datasources.cli
+# =============================================================================
+
+# Developer machine ONLY: OTPs go to the WildFly log instead of SMS, cookies work over http://localhost.
+# Uses mcode.profiles (NOT spring.profiles.active, which would also switch NCRE and other apps).
+/system-property=mcode.profiles:add(value=dev)
+
+# -----------------------------------------------------------------------------
+# Optional, later: run the material report queries through a separate read-only
+# Oracle account. Create the datasource, then set MCODE_REPORT_DS=java:/MCodeReadDS
+# for WildFly. Keep the password in a credential store, not in standalone.xml.
+# -----------------------------------------------------------------------------
+# /subsystem=elytron/credential-store=mcode-store:add(location="credentials/mcode.cs", relative-to=jboss.server.config.dir, credential-reference={clear-text="<credential-store-password>"}, create=true)
+# /subsystem=elytron/credential-store=mcode-store:add-alias(alias=exrpt-read, secret-value="<read-only account password>")
+# data-source add --name=MCodeReadDS --jndi-name=java:/MCodeReadDS --driver-name=oracle --connection-url="<same URL as HQOracle>" --user-name=<read-only user> --credential-reference={store=mcode-store, alias=exrpt-read} --min-pool-size=2 --max-pool-size=20 --valid-connection-checker-class-name=org.jboss.jca.adapters.jdbc.extensions.oracle.OracleValidConnectionChecker --exception-sorter-class-name=org.jboss.jca.adapters.jdbc.extensions.oracle.OracleExceptionSorter --background-validation=true
+
+reload

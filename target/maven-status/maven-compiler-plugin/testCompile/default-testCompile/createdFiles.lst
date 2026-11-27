@@ -1,0 +1,13 @@
+com\mcode\auth\AuthFlowIntegrationTest$ClockConfig.class
+com\mcode\auth\AuthFlowIntegrationTest.class
+com\mcode\security\CryptoUtilTest.class
+com\mcode\auth\MobileNumberTest.class
+com\mcode\MutableClock.class
+com\mcode\sms\OtpSmsDispatcherTest.class
+com\mcode\LocalDemo.class
+com\mcode\auth\NicNumberTest.class
+com\mcode\report\material\MaterialDetailsRepositoryTest.class
+com\mcode\audit\AuditLogTest.class
+com\mcode\config\StartupSafetyTest.class
+com\mcode\security\CsrfBrowserFlowTest.class
+com\mcode\WarLoggingTest.class

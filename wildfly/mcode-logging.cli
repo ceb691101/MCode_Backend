@@ -1,0 +1,18 @@
+# =============================================================================
+# MCode - audit log file on WildFly (run once per server)
+#   C:\wildfly-33.0.2.Final\bin\jboss-cli.bat --connect --file=mcode-logging.cli
+#
+# The app writes its audit trail (OTP requests, logins, failed codes, logouts,
+# report views, rate limits) to the log category "mcode.audit". This sends it
+# to its own daily file instead of server.log:
+#   standalone/log/mcode-audit.log   (rotated daily: mcode-audit.log.2026-11-27, ...)
+#
+# WildFly does not delete old rotated files. Keep them as long as your policy needs
+# (for example 1 year), and have a scheduled task archive/remove older ones.
+# Restrict read access to the log folder: the files contain user ids and IP addresses.
+# =============================================================================
+batch
+/subsystem=logging/pattern-formatter=MCODE_AUDIT_PATTERN:add(pattern="%d{yyyy-MM-dd HH:mm:ss,SSS} %s%n")
+/subsystem=logging/periodic-rotating-file-handler=MCODE_AUDIT:add(file={relative-to=jboss.server.log.dir, path=mcode-audit.log}, suffix=".yyyy-MM-dd", append=true, autoflush=true, named-formatter=MCODE_AUDIT_PATTERN)
+/subsystem=logging/logger=mcode.audit:add(level=INFO, handlers=[MCODE_AUDIT], use-parent-handlers=false)
+run-batch
