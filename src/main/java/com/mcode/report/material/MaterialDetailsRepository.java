@@ -125,7 +125,7 @@ public class MaterialDetailsRepository {
                        (T1.dept_id || ' - ' || (SELECT dept_nm FROM gldeptm WHERE dept_id = T1.dept_id)) AS dept_id,
                        T2.MAT_NM,
                        T1.GRADE_CD,
-                       T2.unit_price,
+                       T1.unit_price,
                        SUM(T1.QTY_ON_HAND) AS QTY_ON_HAND,
                        T3.reord_qty AS reorder_qty,
                        T1.UOM_CD
@@ -143,7 +143,7 @@ public class MaterialDetailsRepository {
                    AND UPPER(TRIM(T1.mat_cd)) = :matCd
                    AND T1.status = 2
                    AND T1.QTY_ON_HAND <> 0
-                 GROUP BY T1.MAT_CD, T2.MAT_NM, T1.GRADE_CD, T1.UOM_CD, T1.dept_id, T2.unit_price, T3.reord_qty
+                 GROUP BY T1.MAT_CD, T2.MAT_NM, T1.GRADE_CD, T1.UOM_CD, T1.dept_id, T1.unit_price, T3.reord_qty
                  ORDER BY 1, 2, 3, 4, T1.GRADE_CD""",
                 Map.of("matCd", matCd),
                 (rs, i) -> new StockBalanceRow(
